@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "platform": "linkedin",
+  "platformName": "LinkedIn",
+  "baseUrl": "https://api.socq.ai",
+  "creditUsd": 0.005,
+  "endpoints": [
+    {
+      "publicId": "linkedin/profiles",
+      "name": "LinkedIn Profiles API",
+      "description": "Turn public LinkedIn profile URLs into normalized identity, role, location, experience, education, skill, and visible audience fields.",
+      "method": "POST",
+      "path": "/v1/linkedin/profiles",
+      "payload": "payloads/profiles.json",
+      "launchedAt": "2026-07-18",
+      "price": "2.5 credits ($0.0125) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 2.5,
+        "estimateResultCount": 1,
+        "estimateInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/profiles",
+      "landingUrl": "https://socq.ai/apis/linkedin/profiles",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/companies",
+      "name": "LinkedIn Companies API",
+      "description": "Normalize public LinkedIn company pages into descriptions, websites, logos, visible audience and employee counts, industries, size, locations, and specialties.",
+      "method": "POST",
+      "path": "/v1/linkedin/companies",
+      "payload": "payloads/companies.json",
+      "launchedAt": "2026-07-18",
+      "price": "2 credits ($0.01) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 2,
+        "estimateResultCount": 1,
+        "estimateInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/companies",
+      "landingUrl": "https://socq.ai/apis/linkedin/companies",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/posts",
+      "name": "LinkedIn Posts API",
+      "description": "Collect normalized public LinkedIn post text, author identity, visible engagement counts, media references, publication time, type, and hashtags from supported URLs.",
+      "method": "POST",
+      "path": "/v1/linkedin/posts",
+      "payload": "payloads/posts.json",
+      "launchedAt": "2026-07-18",
+      "price": "1 credit ($0.005) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 1,
+        "estimateResultCount": 1,
+        "estimateInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/posts",
+      "landingUrl": "https://socq.ai/apis/linkedin/posts",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/jobs",
+      "name": "LinkedIn Jobs API",
+      "description": "Normalize public LinkedIn job pages into title, company, description, location, seniority, employment type, industry, application, and available salary fields.",
+      "method": "POST",
+      "path": "/v1/linkedin/jobs",
+      "payload": "payloads/jobs.json",
+      "launchedAt": "2026-07-18",
+      "price": "0.8 credits ($0.004) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 0.8,
+        "estimateResultCount": 1,
+        "estimateInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/jobs",
+      "landingUrl": "https://socq.ai/apis/linkedin/jobs",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/company-jobs",
+      "name": "LinkedIn Company Jobs API",
+      "description": "Discover public LinkedIn job listings from prepared /jobs/ URLs, returning normalized role, company, location, employment, experience, remote, salary, and timing fields.",
+      "method": "POST",
+      "path": "/v1/linkedin/company-jobs",
+      "payload": "payloads/company-jobs.json",
+      "launchedAt": "2026-08-11",
+      "price": "0.5 credits ($0.0025) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 0.5,
+        "estimateResultCount": 100,
+        "estimateInputField": "urls",
+        "estimateResultCountPerInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/company-jobs",
+      "landingUrl": "https://socq.ai/apis/linkedin/company-jobs",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "results_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 100
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/company-posts",
+      "name": "LinkedIn Company Posts API",
+      "description": "Discover public LinkedIn posts from company-page URLs, returning normalized text, author context, media, hashtags, timestamps, and visible engagement.",
+      "method": "POST",
+      "path": "/v1/linkedin/company-posts",
+      "payload": "payloads/company-posts.json",
+      "launchedAt": "2026-08-11",
+      "price": "1 credit ($0.005) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 1,
+        "estimateResultCount": 100,
+        "estimateInputField": "urls",
+        "estimateResultCountPerInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/company-posts",
+      "landingUrl": "https://socq.ai/apis/linkedin/company-posts",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "results_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 100
+          },
+          "start_date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/post-comments",
+      "name": "LinkedIn Post Comments API",
+      "description": "Collect public comments exposed with a known LinkedIn post, returning normalized text, author context, timestamps, relationship IDs, and visible like and reply counts.",
+      "method": "POST",
+      "path": "/v1/linkedin/post-comments",
+      "payload": "payloads/post-comments.json",
+      "launchedAt": "2026-08-11",
+      "price": "0.5 credits ($0.0025) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 0.5,
+        "estimateResultCount": 100,
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/post-comments",
+      "landingUrl": "https://socq.ai/apis/linkedin/post-comments",
+      "required": [
+        "url"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A public content or product URL."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/profile-posts",
+      "name": "LinkedIn Profile Posts API",
+      "description": "Discover public posts associated with LinkedIn profile URLs, returning normalized text, author context, media, hashtags, timestamps, and visible engagement.",
+      "method": "POST",
+      "path": "/v1/linkedin/profile-posts",
+      "payload": "payloads/profile-posts.json",
+      "launchedAt": "2026-08-11",
+      "price": "1 credit ($0.005) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 1,
+        "estimateResultCount": 100,
+        "estimateResultCountPerInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/profile-posts",
+      "landingUrl": "https://socq.ai/apis/linkedin/profile-posts",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "only_authored_posts": {
+            "type": "boolean"
+          },
+          "results_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 100
+          },
+          "start_date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/search-jobs",
+      "name": "LinkedIn Search Jobs API",
+      "description": "Search public LinkedIn job listings from a required location and optional provider filters, returning normalized role, employer, place, employment, experience, remote, salary, and timing fields.",
+      "method": "POST",
+      "path": "/v1/linkedin/search-jobs",
+      "payload": "payloads/search-jobs.json",
+      "launchedAt": "2026-08-11",
+      "price": "0.5 credits ($0.0025) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 0.5,
+        "estimateResultCount": 100,
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/search-jobs",
+      "landingUrl": "https://socq.ai/apis/linkedin/search-jobs",
+      "required": [
+        "location"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1
+          },
+          "experience_level": {
+            "type": "string",
+            "minLength": 1
+          },
+          "job_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "jobs_to_not_include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location_radius": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "results_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 100
+          },
+          "selective_search": {
+            "type": "boolean"
+          },
+          "time_range": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/search-people",
+      "name": "LinkedIn Search People API",
+      "description": "Discover candidate public LinkedIn profiles from people-search URLs, returning normalized identity, description, images, location, website, account signals, and available audience metrics.",
+      "method": "POST",
+      "path": "/v1/linkedin/search-people",
+      "payload": "payloads/search-people.json",
+      "launchedAt": "2026-08-11",
+      "price": "1 credit ($0.005) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 1,
+        "estimateResultCount": 100,
+        "estimateResultCountPerInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/search-people",
+      "landingUrl": "https://socq.ai/apis/linkedin/search-people",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/search-posts",
+      "name": "LinkedIn Search Posts API",
+      "description": "Discover Google-indexed public LinkedIn posts by keyword and optional relative-date string, returning normalized content, authors, media, hashtags, mentions, timestamps, and visible engagement.",
+      "method": "POST",
+      "path": "/v1/linkedin/search-posts",
+      "payload": "payloads/search-posts.json",
+      "launchedAt": "2026-08-11",
+      "price": "0.5 credits ($0.0025) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 0.5,
+        "estimateResultCount": 10,
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/search-posts",
+      "landingUrl": "https://socq.ai/apis/linkedin/search-posts",
+      "required": [
+        "query"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date_posted": {
+            "type": "string",
+            "minLength": 1
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Search query."
+          },
+          "results_limit": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 2000,
+            "default": 10,
+            "multipleOf": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "publicId": "linkedin/post-transcript",
+      "name": "LinkedIn Video Transcript API",
+      "description": "Turn the captions of LinkedIn videos into plain text from the post URL, ready to quote, summarize or search.",
+      "method": "POST",
+      "path": "/v1/linkedin/post-transcript",
+      "payload": "payloads/post-transcript.json",
+      "launchedAt": "2026-11-17",
+      "price": "0.7 credits ($0.0035) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 0.7,
+        "estimateResultCount": 1,
+        "estimateInputField": "urls",
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/linkedin/post-transcript",
+      "landingUrl": "https://socq.ai/apis/linkedin/post-transcript",
+      "required": [
+        "urls"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "callback_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Public profile or content URLs."
+          }
+        },
+        "required": [
+          "urls"
+        ],
+        "description": "Provide LinkedIn post URLs that contain a video in urls, using /posts/... or /feed/update/urn:li:activity:.... Each video with captions returns one row with its caption text."
+      }
+    }
+  ]
+}

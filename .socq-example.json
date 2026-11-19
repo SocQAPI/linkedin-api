@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "templateVersion": "2.0.0",
+  "kind": "platform",
+  "platform": "linkedin",
+  "endpointCount": 12,
+  "endpoints": [
+    "linkedin/profiles",
+    "linkedin/companies",
+    "linkedin/posts",
+    "linkedin/jobs",
+    "linkedin/company-jobs",
+    "linkedin/company-posts",
+    "linkedin/post-comments",
+    "linkedin/profile-posts",
+    "linkedin/search-jobs",
+    "linkedin/search-people",
+    "linkedin/search-posts",
+    "linkedin/post-transcript"
+  ],
+  "landingPage": "https://socq.ai/apis/linkedin",
+  "docsPage": "https://docs.socq.ai/api-manual/linkedin/overview",
+  "generatedFrom": "SocQAPI/socq-example-template"
+}
